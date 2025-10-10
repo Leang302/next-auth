@@ -3,7 +3,7 @@ import { apiRequest } from "./api";
 import { ApiResponse } from "@/types/model";
 export const signInService = async (request: UserLogin) => {
   const user = {
-    username: request.email,
+    email: request.email,
     password: request.password,
   };
 
@@ -15,6 +15,6 @@ export const signInService = async (request: UserLogin) => {
   return {
     id: String(request.email),
     accessToken: response.payload.token,
-    refreshToken: "",
+    refreshToken: response.payload.refreshToken ?? "",
   };
 };

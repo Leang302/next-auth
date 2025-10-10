@@ -1,6 +1,5 @@
 // src/services/api.ts
 import "server-only";
-import { auth } from "@/auth";
 import { headerToken } from "@/lib/headerToken";
 
 export const apiRequest = async <TResponse, TRequest = unknown>(
@@ -20,6 +19,8 @@ export const apiRequest = async <TResponse, TRequest = unknown>(
       body: body !== undefined ? JSON.stringify(body) : undefined,
     }
   );
+
+  console.log("response :", response);
 
   if (!response.ok) {
     throw new Error(`API error: ${response.status}`);
